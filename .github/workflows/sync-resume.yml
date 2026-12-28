@@ -1,0 +1,40 @@
+name: Sync Resume Data & Upstash Vector
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/resume_public.pdf'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Re-index Upstash Vector & regenerate resume_data.json
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          UPSTASH_VECTOR_REST_URL: ${{ secrets.UPSTASH_VECTOR_REST_URL }}
+          UPSTASH_VECTOR_REST_TOKEN: ${{ secrets.UPSTASH_VECTOR_REST_TOKEN }}
+        run: python -m scripts.sync_resume --force
+
+      - name: Commit updated resume_data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/data/resume_data.json
+          git diff --staged --quiet || git commit -m "chore: sync resume_data.json from updated resume PDF"
+          git push

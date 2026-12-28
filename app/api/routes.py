@@ -2,6 +2,7 @@ import logging
 
 from fastapi import APIRouter, HTTPException
 
+from app.data.profile_store import load_profile
 from app.rag.qa import answer
 from app.schemas import ChatRequest, ChatResponse, Source
 
@@ -12,6 +13,12 @@ logger = logging.getLogger(__name__)
 @router.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@router.get("/profile")
+@router.get("/api/profile")
+def profile():
+    return load_profile()
 
 
 @router.post("/chat", response_model=ChatResponse)

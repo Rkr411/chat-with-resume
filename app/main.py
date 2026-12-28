@@ -1,5 +1,7 @@
 import json
+import os
 import sys
+import threading
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -35,6 +37,16 @@ app.mount("/chat/resume/deepeval", deepeval_app)
 @app.on_event("startup")
 def startup_init() -> None:
     init_deepeval_db()
+    if not os.getenv("VERCEL"):
+        def _auto_sync_local() -> None:
+            try:
+                from app.data.profile_store import compute_pdf_sha256, load_profile
+                if compute_pdf_sha256() != load_profile().get("pdf_sha256"):
+                    from scripts.sync_resume import sync_if_needed
+                    sync_if_needed()
+            except Exception:
+                pass
+        threading.Thread(target=_auto_sync_local, daemon=True).start()
 
 
 @app.get("/chat", include_in_schema=False)

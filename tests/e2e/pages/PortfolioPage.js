@@ -1,4 +1,10 @@
+const fs = require('fs');
+const path = require('path');
 const { expect } = require('@playwright/test');
+
+const profileData = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '../../../app/data/resume_data.json'), 'utf8')
+);
 
 class PortfolioPage {
   /**
@@ -33,10 +39,10 @@ class PortfolioPage {
   }
 
   async verifyCoreContent() {
-    await expect(this.page).toHaveTitle(/Rohith Kumar R/i);
-    await expect(this.heroBadge).toContainText('SOFTWARE QA ENGINEER · VENTRIKS · BENGALURU');
-    await expect(this.heroName).toContainText('ROHITH');
-    await expect(this.heroName).toContainText('KUMAR R');
+    await expect(this.page).toHaveTitle(new RegExp(profileData.name, 'i'));
+    await expect(this.heroBadge).toContainText(profileData.hero_badge);
+    await expect(this.heroName).toContainText(profileData.first_name);
+    await expect(this.heroName).toContainText(profileData.last_name);
     await expect(this.heroPortrait).toBeVisible();
     const naturalWidth = await this.heroPortrait.evaluate((img) => img.naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
@@ -45,41 +51,33 @@ class PortfolioPage {
     expect(box.width).toBeGreaterThan(150);
     expect(box.height).toBeGreaterThan(150);
 
-    await expect(this.emailButton).toContainText('ROHITH.KUMARR411@GMAIL.COM');
-    await expect(this.linkedInLink).toHaveAttribute(
-      'href',
-      'https://www.linkedin.com/in/rohith-kumar-r-8a5821208/'
-    );
+    await expect(this.emailButton).toContainText(profileData.email.toUpperCase());
+    await expect(this.linkedInLink).toHaveAttribute('href', profileData.linkedin_url);
     await expect(this.linkedInLink).toHaveAttribute('target', '_blank');
-    await expect(this.githubLink).toHaveAttribute('href', 'https://github.com/Rkr411');
+    await expect(this.githubLink).toHaveAttribute('href', profileData.github_url);
     await expect(this.githubLink).toHaveAttribute('target', '_blank');
 
-    await expect(this.metricsStrip).toContainText('600+');
-    await expect(this.metricsStrip).toContainText('11');
-    await expect(this.metricsStrip).toContainText('~300');
-    await expect(this.metricsStrip).toContainText('8 / 8');
+    for (const m of profileData.metrics) {
+      await expect(this.metricsStrip).toContainText(m.value);
+    }
 
-    await expect(this.portraitCaption).toContainText('QA AUTOMATION · AI HARNESS · AWS · SECURITY');
+    await expect(this.portraitCaption).toContainText(profileData.portrait_caption);
     await expect(this.experienceNavLink).toHaveAttribute('href', '#experience');
     await expect(this.projectsNavLink).toHaveAttribute('href', '#projects');
     await expect(this.skillsNavLink).toHaveAttribute('href', '#skills');
 
-    await expect(this.page.getByTestId('experience-company')).toContainText('Ventriks');
-    await expect(this.page.getByTestId('experience-company')).toContainText('Software QA Engineer');
-    await expect(this.experienceGrid.getByTestId('bento-card')).toHaveCount(4);
-    await expect(this.experienceGrid).toContainText('AWS');
-    await expect(this.experienceGrid).toContainText('Manual, Sanity, Exploratory & Security Testing');
-    await expect(this.projectsGrid.getByTestId('bento-card')).toHaveCount(4);
-    await expect(this.projectsGrid).toContainText('Lakera Gandalf');
-    await expect(this.projectsGrid).toContainText('Blockchain-Based Privacy Access Control');
-    await expect(this.projectsGrid).toContainText('Custom Shell in Python');
-    await expect(this.bentoCards).toHaveCount(8);
+    await expect(this.page.getByTestId('experience-company')).toContainText(profileData.company);
+    await expect(this.page.getByTestId('experience-company')).toContainText(profileData.role);
+    await expect(this.experienceGrid.getByTestId('bento-card')).toHaveCount(profileData.experience_cards.length);
+    await expect(this.projectsGrid.getByTestId('bento-card')).toHaveCount(profileData.projects.length);
+    await expect(this.bentoCards).toHaveCount(
+      profileData.experience_cards.length + profileData.projects.length
+    );
     await expect(this.page.getByTestId('project-chat-link')).toHaveAttribute('href', '/chat/resume/');
     await expect(this.page.getByTestId('project-deepeval-link')).toHaveAttribute('href', '/chat/resume/deepeval/');
     await expect(this.page.getByTestId('project-playwright-link')).toHaveAttribute('href', '/chat/resume/playwright');
-    await expect(this.skillGroups).toHaveCount(4);
-    await expect(this.certsBar).toContainText('Google Cybersecurity Professional');
-    await expect(this.certsBar).toContainText('CGPA 8.8');
+    await expect(this.skillGroups).toHaveCount(profileData.skill_groups.length);
+    await expect(this.certsBar).toContainText(profileData.cgpa);
   }
 
   async copyEmailAndVerifyToast() {

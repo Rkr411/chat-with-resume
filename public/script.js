@@ -602,16 +602,16 @@
     }
   });
 
-  // Suggestion cards & sidebar quick topics
-  document.querySelectorAll('[data-question]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const q = btn.getAttribute('data-question');
-      if (q) sendQuestion(q);
-    });
+  // Suggestion cards & sidebar quick topics (delegated so dynamic chips work)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-question]');
+    if (!btn) return;
+    const q = btn.getAttribute('data-question');
+    if (q) sendQuestion(q);
   });
 
   copyEmailBtn.addEventListener('click', () => {
-    copyToClipboard('rohith.kumarr411@gmail.com', 'Email copied to clipboard');
+    copyToClipboard(currentEmail, 'Email copied to clipboard');
   });
 
   themeToggleBtn.addEventListener('click', toggleTheme);
@@ -642,7 +642,71 @@
     }
   });
 
+  let currentEmail = 'rohith.kumarr411@gmail.com';
+
+  function escapeAttr(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function hydrateSidebarFromProfile() {
+    try {
+      const res = await fetch('/api/profile', { cache: 'no-store' });
+      if (!res.ok) return;
+      const p = await res.json();
+      if (!p || !p.name) return;
+
+      if (p.email) {
+        currentEmail = p.email;
+        const emailEl = document.querySelector('[data-testid="copy-email-btn"] .detail-email');
+        if (emailEl) emailEl.textContent = p.email;
+      }
+
+      const nameEl = document.querySelector('[data-testid="profile-name"]');
+      if (nameEl) nameEl.textContent = p.name;
+
+      const roleEl = document.querySelector('[data-testid="profile-role"]');
+      if (roleEl && p.role) roleEl.textContent = p.role;
+
+      const bioEl = document.querySelector('[data-testid="profile-bio"]');
+      if (bioEl && p.chat_bio) bioEl.textContent = p.chat_bio;
+
+      const locEl = document.querySelector('[data-testid="profile-details"] .detail-item span');
+      if (locEl && p.location) locEl.textContent = p.location;
+
+      const statsEl = document.querySelector('[data-testid="stats-grid"]');
+      if (statsEl && p.years_experience && p.cgpa) {
+        statsEl.innerHTML = `
+          <div class="stat-box">
+            <span class="stat-value">${escapeAttr(p.years_experience)}</span>
+            <span class="stat-label">Experience</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">${escapeAttr(p.cgpa)}</span>
+            <span class="stat-label">B.E. CGPA</span>
+          </div>
+        `;
+      }
+
+      const topicList = document.querySelector('.topic-list');
+      if (topicList && Array.isArray(p.quick_topics) && p.quick_topics.length) {
+        topicList.innerHTML = p.quick_topics
+          .map(
+            (t) =>
+              `<button class="topic-chip" data-testid="topic-chip" type="button" data-question="${escapeAttr(t.question)}">${escapeAttr(t.label)}</button>`
+          )
+          .join('');
+      }
+    } catch {
+      // Keep static fallback content
+    }
+  }
+
   // Init
   updateComposerState();
   checkHealth();
+  hydrateSidebarFromProfile();
 })();

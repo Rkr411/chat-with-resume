@@ -1,5 +1,10 @@
 """Test cases tailored to Rohith Kumar R's ChatWithResume Chatbot and RAG pipeline."""
 
+import json
+from pathlib import Path
+
+_RESUME_DATA_PATH = Path(__file__).resolve().parents[3] / "app" / "data" / "resume_data.json"
+
 TEST_CASES = {
     "chatbot": {
         "quality": {
@@ -64,6 +69,18 @@ TEST_CASES = {
 }
 
 
+def _load_dynamic_cases() -> dict:
+    if _RESUME_DATA_PATH.exists():
+        try:
+            data = json.loads(_RESUME_DATA_PATH.read_text(encoding="utf-8"))
+            if isinstance(data.get("eval_test_cases"), dict):
+                return data["eval_test_cases"]
+        except Exception:
+            pass
+    return TEST_CASES
+
+
 def get_test_case(target: str, category: str) -> dict:
-    target_cases = TEST_CASES.get(target, TEST_CASES["chatbot"])
+    cases = _load_dynamic_cases()
+    target_cases = cases.get(target, cases.get("chatbot", TEST_CASES["chatbot"]))
     return target_cases.get(category, next(iter(target_cases.values())))

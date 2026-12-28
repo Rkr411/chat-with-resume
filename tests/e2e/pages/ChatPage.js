@@ -1,4 +1,10 @@
+const fs = require('fs');
+const path = require('path');
 const { expect } = require('@playwright/test');
+
+const profileData = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, '../../../app/data/resume_data.json'), 'utf8')
+);
 
 class ChatPage {
   /**
@@ -84,8 +90,8 @@ class ChatPage {
     await expect(this.themeToggleBtn).toBeVisible();
 
     await this.ensureSidebarOpenIfMobile();
-    await expect(this.profileName).toHaveText('Rohith Kumar R');
-    await expect(this.profileRole).toHaveText('Software QA Engineer');
+    await expect(this.profileName).toHaveText(profileData.name);
+    await expect(this.profileRole).toHaveText(profileData.role);
     await expect(this.sidebarAvatar).toBeVisible();
     const avatarW = await this.sidebarAvatar.evaluate((img) => img.naturalWidth);
     expect(avatarW).toBeGreaterThan(0);
@@ -94,13 +100,13 @@ class ChatPage {
     expect(avatarBox.height).toBeGreaterThanOrEqual(48);
 
     await expect(this.healthStatus).toContainText('Online');
-    await expect(this.profileBio).toContainText('Software QA Engineer at Ventriks');
-    await expect(this.profileDetails).toContainText('Bengaluru, KA');
-    await expect(this.profileDetails).toContainText('rohith.kumarr411@gmail.com');
-    await expect(this.statsGrid).toContainText('2+ yrs');
-    await expect(this.statsGrid).toContainText('8.8');
+    await expect(this.profileBio).toContainText(profileData.company);
+    await expect(this.profileDetails).toContainText(profileData.location);
+    await expect(this.profileDetails).toContainText(profileData.email);
+    await expect(this.statsGrid).toContainText(profileData.years_experience);
+    await expect(this.statsGrid).toContainText(profileData.cgpa);
     await expect(this.stackBadge).toContainText('RAG · Upstash Vector · Gemini');
-    await expect(this.quickTopics).toHaveCount(6);
+    await expect(this.quickTopics).toHaveCount(profileData.quick_topics.length);
     await expect(this.downloadPdfLink).toBeVisible();
     await this.closeSidebarIfMobile();
   }
