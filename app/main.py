@@ -19,7 +19,8 @@ from backend.main import app as deepeval_app  # noqa: E402
 
 app = FastAPI(title="Rohith Kumar R — Portfolio & Resume Copilot")
 app.include_router(router)
-app.mount("/assets", StaticFiles(directory=str(PUBLIC_DIR / "assets")), name="assets")
+if (PUBLIC_DIR / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=str(PUBLIC_DIR / "assets")), name="assets")
 
 if (ROOT_DIR / "playwright-report").exists():
     app.mount(

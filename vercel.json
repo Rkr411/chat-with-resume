@@ -3,7 +3,12 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "functions": {
+        "**/*.py": {
+          "includeFiles": "{public/**,test-results/**}"
+        }
+      }
     },
     "deepeval": {
       "root": "deepeval",
