@@ -8,8 +8,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 load_dotenv(BASE_DIR.parent / ".env")
 
-CHATBOT_URL = os.getenv("CHATBOT_URL", "").rstrip("/")
-RAG_URL = os.getenv("RAG_URL", "").rstrip("/")
+_INTERNAL_APP_URL = os.getenv("APP_INTERNAL_URL", "").rstrip("/")
+CHATBOT_URL = (os.getenv("CHATBOT_URL", "") or _INTERNAL_APP_URL).rstrip("/")
+RAG_URL = (os.getenv("RAG_URL", "") or _INTERNAL_APP_URL).rstrip("/")
 
 # Use /tmp on read-only serverless filesystems (e.g., Vercel)
 if os.getenv("DEEPEVAL_DB_PATH"):

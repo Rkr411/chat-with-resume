@@ -1,5 +1,6 @@
 """FastAPI backend for the DeepEval Dashboard (http://localhost:8203)."""
 
+import os
 import time
 from pathlib import Path
 from typing import Optional
@@ -47,6 +48,9 @@ class RunAllRequest(BaseModel):
 def _resolve_target_url(request: Request, configured_url: str) -> str:
     if configured_url:
         return configured_url
+    bound_url = os.getenv("APP_INTERNAL_URL", "").rstrip("/")
+    if bound_url:
+        return bound_url
     base = str(request.base_url).rstrip("/")
     for suffix in ("/chat/resume/deepeval", "/deepeval"):
         if base.endswith(suffix):
@@ -82,7 +86,10 @@ def _compute_pass(score: float, operator: str, threshold: float) -> bool:
 
 async def _execute_metric(metric: dict, provider: str, model: str, request: Request) -> dict:
     test_case = get_test_case(metric["target"], metric["category"].lower())
-    configured = CHATBOT_URL if metric["target"] == "chatbot" else RAG_URL
+    configured = (
+        (CHATBOT_URL if metric["target"] == "chatbot" else RAG_URL)
+        or os.getenv("APP_INTERNAL_URL", "").rstrip("/")
+    )
     target_url = _resolve_target_url(request, configured)
 
     # 1. Call the live ChatWithResume /chat logic (in-process if mounted, HTTP otherwise)
@@ -105,7 +112,7 @@ async def _execute_metric(metric: dict, provider: str, model: str, request: Requ
                 status_code=503,
                 detail=(
                     f"Target /chat returned HTTP {exc.status_code}. "
-                    "Ensure GOOGLE_API_KEY, QDRANT_URL, and QDRANT_API_KEY are configured in environment variables."
+                    "Ensure GOOGLE_API_KEY, UPSTASH_VECTOR_REST_URL, and UPSTASH_VECTOR_REST_TOKEN are configured in environment variables."
                 ),
             ) from exc
         except ImportError:

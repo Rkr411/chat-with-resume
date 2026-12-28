@@ -1,9 +1,47 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "fastapi"
+    },
+    "deepeval": {
+      "root": "deepeval",
+      "framework": "fastapi",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "app",
+          "format": "url",
+          "env": "APP_INTERNAL_URL"
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/chat/resume/deepeval/:path(.*)?",
+          "destination": "/:path"
+        }
+      ]
+    }
+  },
   "rewrites": [
     {
+      "source": "/chat/resume/deepeval/(.*)",
+      "destination": {
+        "service": "deepeval"
+      }
+    },
+    {
+      "source": "/chat/resume/deepeval",
+      "destination": {
+        "service": "deepeval"
+      }
+    },
+    {
       "source": "/(.*)",
-      "destination": "/app/main.py"
+      "destination": {
+        "service": "app"
+      }
     }
   ]
 }
