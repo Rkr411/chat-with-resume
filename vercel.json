@@ -6,47 +6,12 @@
       "framework": "fastapi",
       "functions": {
         "**/*.py": {
-          "includeFiles": "{public/**,test-results/**}"
+          "includeFiles": "{public/**,test-results/**,deepeval/**}"
         }
       }
-    },
-    "deepeval": {
-      "root": "deepeval",
-      "framework": "fastapi",
-      "functions": {
-        "**/*.py": {
-          "includeFiles": "frontend/**"
-        }
-      },
-      "bindings": [
-        {
-          "type": "service",
-          "service": "app",
-          "format": "url",
-          "env": "APP_INTERNAL_URL"
-        }
-      ],
-      "rewrites": [
-        {
-          "source": "/chat/resume/deepeval/:path(.*)?",
-          "destination": "/:path"
-        }
-      ]
     }
   },
   "rewrites": [
-    {
-      "source": "/chat/resume/deepeval/(.*)",
-      "destination": {
-        "service": "deepeval"
-      }
-    },
-    {
-      "source": "/chat/resume/deepeval",
-      "destination": {
-        "service": "deepeval"
-      }
-    },
     {
       "source": "/(.*)",
       "destination": {
