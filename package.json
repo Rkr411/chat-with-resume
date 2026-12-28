@@ -1,0 +1,14 @@
+{
+  "name": "chat-with-resume-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end Playwright (POM) test framework for Rohith Kumar R's Portfolio & Resume Copilot",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

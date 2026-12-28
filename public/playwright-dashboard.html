@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playwright E2E Dashboard — Rohith Kumar R</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('resume-chat-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/chat/resume/deepeval/styles.css?v=3">
+</head>
+<body>
+  <div class="dashboard-wrap">
+    <header class="dash-header">
+      <div class="dash-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Playwright E2E Dashboard</h1>
+          <p>Page Object Model (POM) end-to-end verification across desktop &amp; mobile Chromium</p>
+        </div>
+      </div>
+
+      <div class="dash-right">
+        <nav class="dash-nav-links" aria-label="Application navigation">
+          <a class="nav-pill" href="/" data-testid="pw-portfolio-link">Portfolio</a>
+          <a class="nav-pill" href="/chat/resume/" data-testid="pw-chat-link">Chat</a>
+          <a class="nav-pill" href="/chat/resume/deepeval/" data-testid="pw-deepeval-link">DeepEval</a>
+          <a class="nav-pill" href="/chat/resume/playwright-report/" target="_blank" rel="noopener noreferrer" data-testid="pw-native-report-link">Native HTML Report</a>
+          <button class="nav-pill theme-toggle" id="themeToggleBtn" data-testid="theme-toggle-btn" type="button" aria-label="Toggle color theme">
+            <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="theme-text-light">LIGHT</span>
+            <span class="theme-text-dark">DARK</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 4 Status Cards -->
+    <section class="status-grid" aria-label="Playwright suite summary">
+      <div class="status-card">
+        <div class="status-card-row">
+          <span class="status-dot online" id="desktopDot"></span>
+          <div class="status-card-info">
+            <div class="status-card-title">desktop-chromium</div>
+            <div class="status-card-sub">1280 &times; 800 · Desktop Chrome</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-card-row">
+          <span class="status-dot online" id="mobileDot"></span>
+          <div class="status-card-info">
+            <div class="status-card-title">mobile-chromium</div>
+            <div class="status-card-sub">Pixel 7 · Touch &amp; Hamburger</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-card-row">
+          <span class="status-dot online"></span>
+          <div class="status-card-info">
+            <div class="status-card-title">Duration</div>
+            <div class="status-card-sub" id="suiteDuration">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card summary-card">
+        <span class="summary-label">pass · fail · skipped</span>
+        <div class="summary-counts">
+          <span class="count-pill count-pass" id="pwPass" data-testid="pw-pass-count">0</span>
+          <span class="count-pill count-fail" id="pwFail" data-testid="pw-fail-count">0</span>
+          <span class="count-pill count-pending" id="pwSkip" data-testid="pw-skip-count">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar" aria-label="Project filters">
+      <div class="category-pills" id="projectPills">
+        <span class="filter-prefix">Projects:</span>
+        <button type="button" class="cat-pill active" data-project="All" data-testid="pw-filter-all">All</button>
+        <button type="button" class="cat-pill" data-project="desktop-chromium" data-testid="pw-filter-desktop">desktop-chromium</button>
+        <button type="button" class="cat-pill" data-project="mobile-chromium" data-testid="pw-filter-mobile">mobile-chromium</button>
+      </div>
+      <div class="filter-actions">
+        <span class="status-meta" id="lastRunTime"></span>
+      </div>
+    </section>
+
+    <!-- Test Case Cards -->
+    <main class="metrics-grid" id="testsGrid" data-testid="pw-tests-grid" aria-label="Playwright test results"></main>
+  </div>
+
+  <script>
+    (function () {
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const projectPills = document.getElementById('projectPills');
+      const testsGrid = document.getElementById('testsGrid');
+      const pwPass = document.getElementById('pwPass');
+      const pwFail = document.getElementById('pwFail');
+      const pwSkip = document.getElementById('pwSkip');
+      const suiteDuration = document.getElementById('suiteDuration');
+      const lastRunTime = document.getElementById('lastRunTime');
+
+      let allTests = [];
+      let activeProject = 'All';
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTests() {
+        const filtered = allTests.filter(
+          (t) => activeProject === 'All' || t.project === activeProject
+        );
+        testsGrid.innerHTML = '';
+        filtered.forEach((t) => {
+          const card = document.createElement('article');
+          card.className = 'metric-card';
+          card.setAttribute('data-testid', 'pw-test-card');
+          const isPass = t.status === 'passed' || t.status === 'expected';
+          const boxClass = isPass ? 'status-box is-pass' : 'status-box is-fail';
+          const label = isPass ? 'PASS' : t.status.toUpperCase();
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="cat-badge cat-quality">E2E POM</span>
+                <span class="target-badge">${escapeHtml(t.project)}</span>
+              </div>
+              <span class="threshold-text">${t.duration_ms} ms</span>
+            </div>
+            <h3 class="metric-title">${escapeHtml(t.title)}</h3>
+            <p class="metric-desc">${escapeHtml(t.file)}:${t.line}</p>
+            <div class="${boxClass}">
+              <div class="status-pill-row">
+                <span class="state-pill">${label}</span>
+                <span class="score-val">${t.retries ? `retries: ${t.retries}` : '0 retries'}</span>
+              </div>
+              <div class="status-meta">Semantic data-testid &amp; ARIA role locators</div>
+            </div>
+          `;
+          testsGrid.appendChild(card);
+        });
+      }
+
+      async function loadReport() {
+        const resp = await fetch('/api/playwright/report');
+        const data = await resp.json();
+        allTests = data.tests || [];
+        pwPass.textContent = data.summary.passed;
+        pwFail.textContent = data.summary.failed;
+        pwSkip.textContent = data.summary.skipped;
+        suiteDuration.textContent = `${(data.summary.duration_ms / 1000).toFixed(2)} s`;
+        if (data.summary.start_time) {
+          lastRunTime.textContent = `Last run: ${new Date(data.summary.start_time).toLocaleString()}`;
+        }
+        renderTests();
+      }
+
+      projectPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        projectPills.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeProject = btn.getAttribute('data-project');
+        renderTests();
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('resume-chat-theme', next); } catch {}
+      });
+
+      loadReport();
+    })();
+  </script>
+</body>
+</html>

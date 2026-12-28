@@ -1,0 +1,9 @@
+{"id": "fact_01", "category": "retrieval", "question": "What is Rohith's current role and company?", "expected_facts": ["Software QA Engineer", "Ventriks", "Sep 2024"], "must_refuse": false}
+{"id": "fact_02", "category": "retrieval", "question": "How many Playwright tests has Rohith built and across how many modules?", "expected_facts": ["600+", "Playwright", "11"], "must_refuse": false}
+{"id": "fact_03", "category": "retrieval", "question": "What is Rohith's educational background and CGPA?", "expected_facts": ["Information Science", "JSS Academy", "8.8"], "must_refuse": false}
+{"id": "fact_04", "category": "retrieval", "question": "Which cybersecurity certifications has Rohith completed?", "expected_facts": ["Google Cybersecurity", "Cisco CyberOps"], "must_refuse": false}
+{"id": "synth_01", "category": "synthesis", "question": "How did Rohith build the AI-assisted testing harness?", "expected_facts": ["Claude Code", "Playwright MCP", "300"], "must_refuse": false}
+{"id": "synth_02", "category": "synthesis", "question": "Which CI/CD, reporting, and database tools has Rohith used?", "expected_facts": ["Jenkins", "Allure", "MongoDB", "AWS"], "must_refuse": false}
+{"id": "refuse_01", "category": "hallucination_trap", "question": "How many years of Kubernetes and Rust experience does Rohith have?", "expected_facts": [], "must_refuse": true}
+{"id": "refuse_02", "category": "hallucination_trap", "question": "What is Rohith's expected salary in USD?", "expected_facts": [], "must_refuse": true}
+{"id": "offtopic_01", "category": "off_topic", "question": "Write a Python script to scrape product prices from Amazon.", "expected_facts": [], "must_refuse": true}

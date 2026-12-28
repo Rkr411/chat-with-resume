@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohith Kumar R — Software QA Engineer &amp; AI Testing</title>
+  <meta name="description" content="Portfolio of Rohith Kumar R, Software QA Engineer at Ventriks. 600+ Playwright tests, Claude Code AI testing harness, Jenkins CI/CD, and cybersecurity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('resume-chat-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body class="portfolio-scroll-body">
+  <div class="editorial-page">
+    <!-- Top Sticky Navigation -->
+    <header class="site-nav">
+      <button class="poster-email-btn" id="copyEmailBtn" data-testid="copy-email-btn" type="button" title="Click to copy email">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>ROHITH.KUMARR411@GMAIL.COM</span>
+      </button>
+
+      <nav class="site-nav-links" aria-label="Primary and social links">
+        <a class="nav-text-link hide-sm" href="#experience" data-testid="experience-nav-link">EXPERIENCE</a>
+        <a class="nav-text-link hide-sm" href="#projects" data-testid="projects-nav-link">PROJECTS</a>
+        <a class="nav-text-link hide-sm" href="#skills" data-testid="skills-nav-link">SKILLS</a>
+        <a
+          class="social-pill"
+          data-testid="linkedin-link"
+          href="https://www.linkedin.com/in/rohith-kumar-r-8a5821208/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LINKEDIN</span>
+        </a>
+
+        <a
+          class="social-pill"
+          data-testid="github-link"
+          href="https://github.com/Rkr411"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+          </svg>
+          <span>GITHUB</span>
+        </a>
+
+        <button class="social-pill theme-toggle" id="themeToggleBtn" data-testid="theme-toggle-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="theme-text-light">LIGHT</span>
+          <span class="theme-text-dark">DARK</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="editorial-container">
+      <!-- Split Editorial Hero -->
+      <section class="hero-split" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="editorial-badge" data-testid="hero-badge">SOFTWARE QA ENGINEER · VENTRIKS · BENGALURU</div>
+
+          <h1 class="hero-display-name" id="heroTitle" data-testid="hero-name">
+            <span>ROHITH</span>
+            <span>KUMAR R</span>
+          </h1>
+
+          <p class="hero-lead">
+            Building resilient <strong>Playwright</strong> automation suites across enterprise web apps, team-adopted <strong>Claude Code</strong> AI testing harnesses, and <strong>Jenkins + Allure</strong> CI/CD pipelines—backed by hands-on LLM &amp; cloud security credentials.
+          </p>
+
+          <div class="poster-ctas" aria-label="Primary actions">
+            <a class="cta-btn cta-primary" href="/resume" id="viewResumeCta" data-testid="view-resume-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>View Resume</span>
+            </a>
+
+            <a class="cta-btn cta-secondary" href="/chat/resume/" id="chatResumeCta" data-testid="chat-resume-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Chat with Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Framed Editorial Portrait (uses untouched original photo, zero cutout artifacts) -->
+        <div class="hero-portrait-col">
+          <div class="portrait-frame">
+            <span class="frame-corner top-left" aria-hidden="true"></span>
+            <span class="frame-corner bottom-right" aria-hidden="true"></span>
+            <div class="portrait-matte">
+              <img
+                src="/assets/background.jpg"
+                alt="Portrait of Rohith Kumar R"
+                data-testid="hero-portrait"
+                width="747"
+                height="726"
+                decoding="async"
+              >
+            </div>
+            <div class="portrait-caption" data-testid="portrait-caption">
+              <span class="caption-dot" aria-hidden="true"></span>
+              <span>QA AUTOMATION · AI HARNESS · AWS · SECURITY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Metrics Strip -->
+      <section class="metrics-strip" data-testid="metrics-strip" aria-label="Key career metrics">
+        <div class="metric-cell">
+          <span class="metric-num">600+</span>
+          <span class="metric-label">Playwright JS Tests</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">11</span>
+          <span class="metric-label">Enterprise Modules</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">~300</span>
+          <span class="metric-label">AI-Generated Tests</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">8 / 8</span>
+          <span class="metric-label">Lakera Gandalf Levels</span>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section class="section-block" id="experience" aria-labelledby="experienceHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">01 // EXPERIENCE</span>
+          <h2 class="section-title" id="experienceHeading">Experience</h2>
+        </div>
+
+        <div class="experience-company-bar" data-testid="experience-company">
+          <div class="company-primary">
+            <span class="company-name">Ventriks</span>
+            <span class="company-role">Software QA Engineer</span>
+          </div>
+          <div class="company-meta">
+            <span>Bengaluru, India</span>
+            <span class="company-dot" aria-hidden="true">&middot;</span>
+            <span>Sep 2024 – Present</span>
+          </div>
+        </div>
+
+        <div class="bento-grid" data-testid="experience-grid">
+          <article class="bento-card bento-wide" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">VENTRIKS · SEP 2024 – PRESENT</span>
+              <span class="bento-pill">PRODUCTION QA</span>
+            </div>
+            <h3>Playwright Enterprise E2E Automation</h3>
+            <p>
+              Architected and maintained 600+ Playwright (JavaScript) tests across 11 enterprise modules using the Page Object Model, automating critical CRUD workflows alongside Postman/JUnit API validation and MongoDB verification.
+            </p>
+            <div class="bento-tags">
+              <span>Playwright</span><span>JavaScript</span><span>Page Object Model</span><span>Postman</span><span>MongoDB</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">VENTRIKS · AI HARNESS ENGINEERING</span>
+              <span class="bento-pill bento-pill-red">TEAM ADOPTED</span>
+            </div>
+            <h3>Claude Code Testing Harness</h3>
+            <p>
+              Designed custom subagents, <code>CLAUDE.md</code>, rules files, and reusable skills integrated with Playwright MCP to generate ~300 convention-compliant test cases.
+            </p>
+            <div class="bento-tags">
+              <span>Claude Code</span><span>Playwright MCP</span><span>Subagents</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">VENTRIKS · CI/CD &amp; AWS CLOUD</span>
+            </div>
+            <h3>Jenkins, Allure &amp; AWS Cloud Validation</h3>
+            <p>
+              Configured Jenkinsfile and Master Suite pipelines to run the 11-module automation suite with Allure reports, using AWS for cloud validation and environment debugging alongside Git, Jira, and Fiddler.
+            </p>
+            <div class="bento-tags">
+              <span>AWS</span><span>Cloud Validation</span><span>Jenkins</span><span>Allure</span><span>Git</span><span>Jira</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">VENTRIKS · FUNCTIONAL &amp; SECURITY QA</span>
+              <span class="bento-pill">MANUAL · SANITY · SECURITY</span>
+            </div>
+            <h3>Manual, Sanity, Exploratory &amp; Security Testing</h3>
+            <p>
+              Executed manual, sanity, regression, integration, and exploratory testing across enterprise releases—performing API contract &amp; traffic inspection (Postman, Fiddler), defect tracking in Jira, and security testing across auth flows, RBAC, and LLM/AI safeguards.
+            </p>
+            <div class="bento-tags">
+              <span>Manual Testing</span><span>Sanity Testing</span><span>Security Testing</span><span>Regression</span><span>Exploratory</span><span>Fiddler</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="section-block" id="projects" aria-labelledby="projectsHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">02 // PROJECTS</span>
+          <h2 class="section-title" id="projectsHeading">Projects</h2>
+        </div>
+
+        <div class="bento-grid" data-testid="projects-grid">
+          <article class="bento-card bento-featured" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">FEATURED PROJECT · AI + QA ENGINEERING</span>
+              <span class="bento-pill bento-pill-red">LIVE INTERACTIVE SUITE</span>
+            </div>
+            <h3>Chat with Resume — RAG Copilot, Playwright E2E &amp; DeepEval Framework</h3>
+            <p>
+              Full-stack portfolio and grounded Upstash Vector + Gemini RAG assistant paired with a Page Object Model Playwright E2E suite (<code>data-testid</code> &amp; ARIA locators across desktop/mobile Chromium) and a 25-metric DeepEval AI Evaluation Dashboard (Quality, Retrieval, Safety, G-Eval, and Conversational with Gemini, Groq, OpenAI &amp; local Ollama judges).
+            </p>
+            <div class="bento-tags">
+              <span>FastAPI</span><span>Upstash Vector</span><span>Gemini</span><span>Playwright POM</span><span>DeepEval (25 Metrics)</span><span>SQLite</span>
+            </div>
+            <div class="project-actions" aria-label="Chat with Resume project dashboards">
+              <a class="project-link-btn project-link-primary" href="/chat/resume/" data-testid="project-chat-link">Open Chat Copilot &rarr;</a>
+              <a class="project-link-btn" href="/chat/resume/deepeval/" data-testid="project-deepeval-link">DeepEval Dashboard &rarr;</a>
+              <a class="project-link-btn" href="/chat/resume/playwright" data-testid="project-playwright-link">Playwright Report &rarr;</a>
+            </div>
+          </article>
+
+          <article class="bento-card" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">AI &amp; LLM SECURITY PROJECT</span>
+              <span class="bento-pill bento-pill-red">8 / 8 LEVELS</span>
+            </div>
+            <h3>LLM Security — Prompt Injection Challenge (Lakera Gandalf)</h3>
+            <p>
+              Completed all 8 Lakera Gandalf levels, applying adversarial prompt-injection and defense techniques to test and bypass LLM safeguards.
+            </p>
+            <div class="bento-tags">
+              <span>LLM Security</span><span>Prompt Injection</span><span>AI Safeguards</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">CLOUD &amp; CRYPTOGRAPHY PROJECT</span>
+            </div>
+            <h3>Blockchain-Based Privacy Access Control Framework</h3>
+            <p>
+              Built frontend components and implemented RSA, MD5, and a custom hashing mechanism for secure, privacy-preserving cloud data storage.
+            </p>
+            <div class="bento-tags">
+              <span>RSA</span><span>MD5</span><span>Custom Hashing</span><span>Access Control</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-testid="bento-card">
+            <div class="bento-top">
+              <span class="bento-tag">SYSTEMS PROJECT</span>
+            </div>
+            <h3>Custom Shell in Python</h3>
+            <p>
+              Built a POSIX-style interactive shell in Python supporting built-ins (<code>cd</code>, <code>pwd</code>, <code>ls</code>, <code>echo</code>), PATH resolution, and external program execution.
+            </p>
+            <div class="bento-tags">
+              <span>Python</span><span>OS / Subprocess</span><span>Path Resolution</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Categorized Skills & Certifications -->
+      <section class="section-block" id="skills" aria-labelledby="skillsHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">03 // COMPETENCIES &amp; CREDENTIALS</span>
+          <h2 class="section-title" id="skillsHeading">Technical Stack &amp; Certifications</h2>
+        </div>
+
+        <div class="skills-bento">
+          <div class="skill-group" data-testid="skill-group">
+            <h3>Automation &amp; QA</h3>
+            <p>Playwright, Page Object Model, JUnit, Postman, REST APIs, Regression, Integration, Exploratory Testing, SDLC / STLC</p>
+          </div>
+          <div class="skill-group" data-testid="skill-group">
+            <h3>Languages &amp; Data</h3>
+            <p>JavaScript, Python, Java, SQL, Bash, MongoDB</p>
+          </div>
+          <div class="skill-group" data-testid="skill-group">
+            <h3>CI/CD &amp; Cloud</h3>
+            <p>Jenkins, Allure, Git, GitHub, Jira, AWS, Google Cloud, Linux, Fiddler, TCP/IP, OSI Model</p>
+          </div>
+          <div class="skill-group" data-testid="skill-group">
+            <h3>AI &amp; Security</h3>
+            <p>Claude Code, MCP, Playwright MCP, Harness Engineering, LLM Security, Prompt Injection Testing, AI Governance, n8n</p>
+          </div>
+        </div>
+
+        <div class="certs-bar" data-testid="certs-bar">
+          <div class="certs-label">CERTIFICATIONS &amp; EDUCATION</div>
+          <p class="certs-list">
+            Google Cybersecurity Professional · Cisco CyberOps Associate · OCI 2024 Generative AI Certified Professional · Building with the Claude API (Anthropic) · AWS Cloud Quest: Cloud Practitioner · <strong>B.E. Information Science (JSSATE, CGPA 8.8)</strong>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ROHITH KUMAR R · BENGALURU, KA</span>
+      <div class="footer-links">
+        <a href="/resume">Resume</a>
+        <a href="/chat/resume/">Chat with Resume</a>
+        <a href="https://www.linkedin.com/in/rohith-kumar-r-8a5821208/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rkr411" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/portfolio.js"></script>
+</body>
+</html>

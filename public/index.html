@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohith Kumar R — Chat with my Resume</title>
+  <meta name="description" content="Interactive AI resume assistant for Rohith Kumar R, Software QA Engineer. Ask questions grounded strictly in his resume with cited excerpts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('resume-chat-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=8">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" data-testid="chat-sidebar" aria-label="Candidate profile and resume overview">
+      <div class="sidebar-inner">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+            </svg>
+          </div>
+          <span class="brand-title">Resume Copilot</span>
+          <button class="icon-btn sidebar-close" id="closeSidebarBtn" data-testid="close-sidebar-btn" aria-label="Close sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Profile Card -->
+        <section class="profile-card">
+          <div class="profile-head">
+            <div class="avatar" aria-hidden="true">
+              <img src="/assets/background.jpg" alt="" data-testid="profile-avatar" width="48" height="48">
+            </div>
+            <div class="profile-meta">
+              <h1 class="profile-name" data-testid="profile-name">Rohith Kumar R</h1>
+              <p class="profile-role" data-testid="profile-role">Software QA Engineer</p>
+              <div class="status-pill" id="healthStatus" data-testid="health-status" title="API connection status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text">Checking…</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="profile-bio" data-testid="profile-bio">
+            Software QA Engineer at Ventriks building 600+ Playwright (JS) tests across 11 enterprise modules, team-adopted Claude Code AI testing harnesses, and Jenkins + Allure CI/CD pipelines.
+          </p>
+
+          <div class="profile-details" data-testid="profile-details">
+            <div class="detail-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Bengaluru, KA</span>
+            </div>
+            <button class="detail-item detail-copy" id="copyEmailBtn" data-testid="copy-email-btn" type="button" title="Click to copy email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span class="detail-email">rohith.kumarr411@gmail.com</span>
+              <svg class="copy-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="stats-grid" data-testid="stats-grid">
+            <div class="stat-box">
+              <span class="stat-value">2+ yrs</span>
+              <span class="stat-label">Experience</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">8.8</span>
+              <span class="stat-label">B.E. CGPA</span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="btn btn-primary" id="previewResumeBtn" data-testid="preview-resume-btn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>View Resume</span>
+            </button>
+            <a class="btn btn-secondary" data-testid="download-pdf-link" href="/resume_public.pdf" download="Rohith_Kumar_R_Resume.pdf" aria-label="Download PDF resume">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>PDF</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Explore Topics -->
+        <section class="sidebar-section">
+          <h2 class="section-eyebrow">Quick Topics</h2>
+          <div class="topic-list">
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="What Playwright automation and Page Object Model work has Rohith done at Ventriks?">Playwright &amp; POM</button>
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="How did Rohith design the AI-assisted testing harness with Claude Code and Playwright MCP?">Claude Code Harness</button>
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="How has Rohith used Jenkins, Allure, and AWS for CI/CD and reporting?">Jenkins &amp; Allure</button>
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="What API, MongoDB, and security testing experience does Rohith have?">API &amp; Security</button>
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="Tell me about Rohith's Lakera Gandalf and other projects.">Projects</button>
+            <button class="topic-chip" data-testid="topic-chip" type="button" data-question="What is Rohith's education and list of certifications?">Education &amp; Certs</button>
+          </div>
+        </section>
+
+        <!-- Recent History / Info Footer -->
+        <div class="sidebar-footer">
+          <div class="stack-badge" data-testid="stack-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            <span>RAG · Upstash Vector · Gemini</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <a class="icon-btn" href="https://www.linkedin.com/in/rohith-kumar-r-8a5821208/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <a class="icon-btn" href="https://github.com/Rkr411" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="openSidebarBtn" data-testid="open-sidebar-btn" type="button" aria-label="Open sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <span class="topbar-title">Chat with Rohith's Resume</span>
+            <span class="topbar-subtitle">
+              <span class="ground-dot" aria-hidden="true"></span>
+              Grounded in resume_public.pdf with cited excerpts
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="btn-ghost back-portfolio-btn" data-testid="back-to-portfolio-btn" href="/" aria-label="Back to Portfolio">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            <span class="hide-xs">Portfolio</span>
+          </a>
+          <a class="btn-ghost" data-testid="deepeval-link" href="/chat/resume/deepeval/" aria-label="Open DeepEval Dashboard" title="Open DeepEval AI Evaluation Dashboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L20 12L12 22L4 12L12 2Z"/>
+            </svg>
+            <span class="hide-xs">DeepEval</span>
+          </a>
+          <a class="btn-ghost" data-testid="playwright-link" href="/chat/resume/playwright" aria-label="Open Playwright Dashboard" title="Open Playwright E2E Dashboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span class="hide-xs">Playwright</span>
+          </a>
+          <button class="btn-ghost" id="newChatBtn" data-testid="new-chat-btn" type="button" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            <span>New chat</span>
+          </button>
+          <button class="social-pill theme-toggle" id="themeToggleBtn" data-testid="theme-toggle-btn" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
+            <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="theme-text-light">LIGHT</span>
+            <span class="theme-text-dark">DARK</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Conversation -->
+      <div class="chat-scroll" id="chatScroll" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="chat-container" id="chatContainer">
+          <!-- Welcome Hero (hidden once chat starts) -->
+          <section class="welcome" id="welcomeState" data-testid="welcome-state">
+            <div class="welcome-badge" data-testid="welcome-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Strict RAG · Zero Hallucinations</span>
+            </div>
+
+            <h2 class="welcome-title">
+              Ask anything about <span class="accent-text">Rohith's background</span>
+            </h2>
+            <p class="welcome-subtitle">
+              Explore Playwright test automation, AI testing harnesses with Claude Code, Jenkins CI/CD, security certifications, and projects. Every answer pulls directly from his resume and shows the matching source sections.
+            </p>
+
+            <div class="suggestion-grid" aria-label="Suggested questions">
+              <button class="suggestion-card" data-testid="suggestion-card" type="button" data-question="What does Rohith work on as a Software QA Engineer at Ventriks?">
+                <span class="suggestion-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </span>
+                <span class="suggestion-body">
+                  <span class="suggestion-label">Experience &amp; Impact</span>
+                  <span class="suggestion-text">What does Rohith work on at Ventriks?</span>
+                </span>
+              </button>
+
+              <button class="suggestion-card" data-testid="suggestion-card" type="button" data-question="How did Rohith build the AI-assisted testing harness with Claude Code and Playwright MCP?">
+                <span class="suggestion-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                  </svg>
+                </span>
+                <span class="suggestion-body">
+                  <span class="suggestion-label">AI Testing Harness</span>
+                  <span class="suggestion-text">How did he use Claude Code &amp; Playwright MCP?</span>
+                </span>
+              </button>
+
+              <button class="suggestion-card" data-testid="suggestion-card" type="button" data-question="What cybersecurity certifications and LLM security challenges has Rohith completed?">
+                <span class="suggestion-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <span class="suggestion-body">
+                  <span class="suggestion-label">Security &amp; Certs</span>
+                  <span class="suggestion-text">Which security certs &amp; Lakera levels did he complete?</span>
+                </span>
+              </button>
+
+              <button class="suggestion-card" data-testid="suggestion-card" type="button" data-question="Which technical tools, CI/CD pipelines, and cloud platforms are listed in Rohith's resume?">
+                <span class="suggestion-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                  </svg>
+                </span>
+                <span class="suggestion-body">
+                  <span class="suggestion-label">Tools &amp; CI/CD</span>
+                  <span class="suggestion-text">Which QA tools, Jenkins &amp; cloud platforms does he know?</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Messages injected here -->
+          <div class="messages" id="messages" data-testid="messages-list"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Composer -->
+      <div class="composer-dock">
+        <form class="composer" id="chatForm" autocomplete="off">
+          <div class="composer-input-wrap">
+            <label for="questionInput" class="sr-only">Ask a question about Rohith's resume</label>
+            <textarea
+              id="questionInput"
+              data-testid="question-input"
+              rows="1"
+              maxlength="500"
+              placeholder="Ask about Rohith's QA experience, Playwright, Claude Code, skills, or certifications…"
+              aria-describedby="composerHint charCount"
+            ></textarea>
+            <button class="send-btn" id="sendBtn" data-testid="send-btn" type="submit" disabled aria-label="Send message">
+              <svg class="send-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+              </svg>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="composer-meta">
+            <span class="composer-hint" id="composerHint">
+              <kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for new line · <kbd>⌘K</kbd> new chat
+            </span>
+            <span class="char-count" id="charCount" data-testid="char-count">0 / 500</span>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Resume PDF Modal -->
+  <div class="modal-overlay" id="pdfModal" data-testid="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <h3 id="pdfModalTitle">Rohith Kumar R — Resume</h3>
+          <span class="modal-filename">resume_public.pdf</span>
+        </div>
+        <div class="modal-actions">
+          <a class="btn-ghost" href="/resume_public.pdf" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Open</span>
+          </a>
+          <a class="btn-ghost" href="/resume_public.pdf" download="Rohith_Kumar_R_Resume.pdf">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download</span>
+          </a>
+          <button class="icon-btn" id="closeModalBtn" data-testid="close-modal-btn" type="button" aria-label="Close resume preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" data-testid="pdf-frame" title="Rohith Kumar R Resume PDF" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
