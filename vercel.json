@@ -13,6 +13,11 @@
     "deepeval": {
       "root": "deepeval",
       "framework": "fastapi",
+      "functions": {
+        "**/*.py": {
+          "includeFiles": "frontend/**"
+        }
+      },
       "bindings": [
         {
           "type": "service",

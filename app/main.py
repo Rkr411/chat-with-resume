@@ -119,6 +119,11 @@ def styles():
     return FileResponse(PUBLIC_DIR / "style.css", headers={"Cache-Control": "no-store"})
 
 
+@app.get("/dashboard-styles.css")
+def dashboard_styles():
+    return FileResponse(PUBLIC_DIR / "dashboard-styles.css", headers={"Cache-Control": "no-store"})
+
+
 @app.get("/script.js")
 def script():
     return FileResponse(PUBLIC_DIR / "script.js", headers={"Cache-Control": "no-store"})
