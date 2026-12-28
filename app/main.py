@@ -132,3 +132,9 @@ def portfolio_script():
 @app.get("/resume_public.pdf")
 def resume():
     return FileResponse(PUBLIC_DIR / "resume_public.pdf")
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(PUBLIC_DIR / "favicon.svg", media_type="image/svg+xml")

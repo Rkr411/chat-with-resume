@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rohith Kumar R — Chat with my Resume</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="description" content="Interactive AI resume assistant for Rohith Kumar R, Software QA Engineer. Ask questions grounded strictly in his resume with cited excerpts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,9 +13,9 @@
     (function () {
       try {
         var saved = localStorage.getItem('resume-chat-theme');
-        document.documentElement.setAttribute('data-theme', saved || 'dark');
+        document.documentElement.setAttribute('data-theme', saved || 'light');
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
